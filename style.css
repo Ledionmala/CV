@@ -1,0 +1,170 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: white;
+}
+
+/* layout */
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* sidebar */
+.sidebar {
+    width: 280px;
+    background: linear-gradient(180deg, #1e3a8a, #0f172a);
+    padding: 20px;
+}
+
+.profile h1 {
+    margin: 0;
+}
+
+button {
+    margin-top: 20px;
+    padding: 10px;
+    width: 100%;
+    border: none;
+    background: #38bdf8;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+/* content */
+.content {
+    flex: 1;
+    padding: 30px;
+}
+
+/* cards */
+.card {
+    background: #1e293b;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 0.5s;
+}
+
+.card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* tags */
+.tags span {
+    display: inline-block;
+    background: #38bdf8;
+    color: black;
+    padding: 5px 10px;
+    margin: 5px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+/* responsive */
+@media (max-width: 768px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+}
+
+
+
+
+
+
+
+
+.pdf-btn {
+    margin-top: 15px;
+    padding: 10px;
+    width: 100%;
+    border: none;
+    background: #22c55e;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.pdf-btn:hover {
+    background: #16a34a;
+}
+
+
+@media print {
+    body {
+        background: white;
+        color: black;
+    }
+
+    .sidebar {
+        background: white !important;
+        color: black !important;
+    }
+
+    button {
+        display: none;
+    }
+
+    .card {
+        box-shadow: none;
+        background: white;
+    }
+}
+
+
+
+
+
+
+@media print {
+
+    /* ruaj ngjyrat bazuar në theme */
+    body {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* hiq butonat */
+    button {
+        display: none !important;
+    }
+
+    /* mos e prish layout */
+    .sidebar {
+        -webkit-print-color-adjust: exact;
+    }
+
+    /* dark mode ruhet në PDF */
+    body.dark {
+        background: #0f172a !important;
+        color: white !important;
+    }
+
+    body.dark .card {
+        background: #1e293b !important;
+        color: white !important;
+    }
+
+    /* light mode ruhet gjithashtu */
+    body:not(.dark) .card {
+        background: white !important;
+        color: #0f172a !important;
+    }
+
+    /* heq shadow nëse do clean PDF */
+    .card {
+        box-shadow: none !important;
+    }
+}
